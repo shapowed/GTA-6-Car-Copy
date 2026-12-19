@@ -17,7 +17,7 @@ Needs GTA VI through VODKA, with Kerosene 0.13.5 or newer.
 1. Download **CarCopy-1.0.0.zip** from [Releases](../../releases) and unzip it.
 2. Put **CarCopy.asi** in your mods folder, next to **Kerosene.asi**. Usually that's
    `%LOCALAPPDATA%\VODKA\mods` (paste it into Windows + R).
-3. Start the game (or press **Insert** if it's already running).
+3. Restart the game.
 
 It's under **Addons > Car Copy** in the Kerosene menu. To uninstall, delete **CarCopy.asi**.
 
