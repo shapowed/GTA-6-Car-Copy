@@ -1,5 +1,4 @@
 # Car Copy
-![Car Copy](banner.jpg)
 
 **See a car you like in GTA 6? Hold a button, aim at it, and get that exact car.** Same model, same paint, same rims, same parts, with you in the driver's seat.
 
