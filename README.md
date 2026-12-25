@@ -1,41 +1,63 @@
 # Car Copy
+![Car Copy](banner.jpg)
 
-A [Kerosene](https://kerosene.gg) addon for GTA VI. Look at any car and get an exact copy of it: same model, paint,
-rims and parts. It spawns where you're standing, with you in the driver's seat.
+**See a car you like in GTA 6? Hold a button, aim at it, and get that exact car.** Same model, same paint, same rims, same parts, with you in the driver's seat.
 
-The copy gets the **exact paint**: primary, secondary, pearl, wheel colour, interior colour and livery. After each
-copy Car Copy compares every paint slot on both cars and tells you "exact paint" (or which slot didn't match, in
-`ViceHook.log`). The page also shows **Last Copy's Paint**, the colour codes of the last car copied.
+An addon for the Kerosene mod menu.
 
 ## Controls
+| | |
+|---|---|
+| **Keyboard** | Hold **B**, aim at a car, let go |
+| **Controller** | Hold **L1 + D-pad right**, aim at a car, let go |
 
-- **Keyboard:** hold **B**, aim at a car, let go
-- **Controller:** hold **L1 + D-pad right**, aim at a car, let go
+A green box shows which car you'll get. If you're in a car and nothing is in view, it copies the one you're in. Change the buttons in Kerosene under **Settings > Hotkeys**.
 
-While you hold it, a green box shows which car you'll get. Change the button in Kerosene's **Settings > Hotkeys**.
+## What you need
+- GTA VI running through VODKA, story mode
+- [Kerosene](https://kerosene.gg) 0.13.5 or newer
 
 ## Install
-
-Needs GTA VI through VODKA, with Kerosene 0.13.5 or newer.
-
-1. Download **CarCopy-1.3.0.zip** from [Releases](../../releases) and unzip it.
-2. Put **CarCopy.asi** in your mods folder, next to **Kerosene.asi**. Usually that's
-   `%LOCALAPPDATA%\VODKA\mods` (paste it into Windows + R).
+1. Download **CarCopy-1.3.0.zip** from [Releases](../../releases/latest) and unzip it.
+2. Put **CarCopy.asi** in your mods folder, next to **Kerosene.asi**. Usually that is `%LOCALAPPDATA%\VODKA\mods` (press Windows + R and paste it in).
 3. Restart the game.
 
-It's under **Addons > Car Copy** in the Kerosene menu. To uninstall, delete **CarCopy.asi**.
+You'll find it in the Kerosene menu under **Addons > Car Copy**. To uninstall, close the game and delete **CarCopy.asi**.
 
-## What's new in 1.3.0
+## Options
+| Option | What it does |
+|---|---|
+| Get In the Copy | If you're already in a car, moves you into the copy too. On foot you always get in |
+| Always Show Target | Keeps the crosshair and box on all the time |
+| Show Target While Holding L1 | L1 alone shows the crosshair |
+| Last Copy's Paint | Shows the colours of the last car you copied and whether they matched |
 
-- **Exact colour.** Paint was often skipped: the game's slot native answers "unknown" for many cars, and 1.0 then left
-  that slot alone. 1.3.0 reads the car through the game's own functions, the way Kerosene's Saved Vehicles does, with
-  the native as a fallback. The second secondary-paint slot (0x32A87BF6) is copied too.
-- **Police and service cars**: the copy gets the same mod kit first, so their parts fit.
-- A part the game's fit refuses goes on with the game's own add, and is checked again. Parts outside any slot (light
-  bars) are copied too.
-- Car names show again (Kerosene 0.13+ changed `vehicles.txt`; every car was "the car").
-- Game functions and offsets are for GTA VI 1.0.2.1 (from Kerosene's `src/vehmods.cpp`, MIT, and letilav0/VISE, MIT).
-  On other builds Car Copy falls back to the slot native.
+## If something goes wrong
+| Message | What to do |
+|---|---|
+| "No car in the box: nothing copied" | Aim at the car until the green box is around it, then let go |
+| "Too many spawned already" | Use Clear Area in Kerosene, or raise Max Spawned Entities |
+| "This Kerosene can't spawn for addons" | Update Kerosene |
 
----
-MIT licensed. Build: `KEROSENE=/path/to/Kerosene ./build.sh`
+<details>
+<summary><b>How it works, and what's new in 1.3.0</b></summary>
+
+- **Exact paint:** it reads primary, secondary, pearl, wheel and interior colour plus livery through the game's own functions, then compares every paint slot on both cars. Anything that doesn't match is named in `ViceHook.log`. Version 1.0 skipped slots the game answered "unknown" for.
+- **Police and service cars:** the copy gets the same mod kit first, so their parts fit. Light bars and other parts outside the normal slots are copied too.
+- **Refused parts:** if the game won't fit a part the normal way, it is added directly and checked again.
+- **Car names** show again (Kerosene 0.13 changed its vehicle list).
+- **Game version:** the game functions it uses are for 1.0.2.1. On other versions it falls back to a simpler way of reading the car.
+
+</details>
+
+## Build it yourself
+`KEROSENE=/path/to/Kerosene ./build.sh` (uses Zig's compiler: `pip install ziglang`)
+
+## Credits
+- [Kerosene](https://github.com/ACDevkit/Kerosene) by ACDevkit and contributors, MIT: the menu, and the way its Saved Vehicles reads a car
+- [VISE](https://github.com/letilav0/VISE) by letilav0, MIT: game functions and offsets
+- [ViceHook](https://github.com/0x000NULL/vicehook) by 0x000NULL, MIT
+
+My other addons: [Quick Teleport](https://github.com/shapowed/GTA-6-quick-teleport) and [Clutch No Gun](https://github.com/shapowed/GTA-6-kerosene-clutch-weapon-fix). Licence: [MIT](LICENSE).
+
+<sub>The picture is a photo from the game, not of the addon itself. It shows my [BMW M2 mod](https://github.com/shapowed/GTA-6-BMW-M2); car model by [Ddiaz Design](https://sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0.</sub>
